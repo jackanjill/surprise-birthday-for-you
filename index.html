@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Birthday Wishes</title>
+
+<style>
+:root{
+  --bg-top:#000000;
+  --bg-bottom:#8b0000;
+  --card-bg:rgba(255,255,255,0.14);
+  --btn-bg:rgba(255,255,255,0.26)
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{
+  margin:0;
+  height:100vh;
+  width:100vw;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Poppins,system-ui;
+  background:linear-gradient(to bottom,var(--bg-top),var(--bg-bottom));
+  color:#fff;
+  overflow:hidden;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+}
+
+.hidden{display:none}
+
+.card{
+  width:100%;
+  max-width:520px;
+  padding:22px;
+  border-radius:18px;
+  background:var(--card-bg);
+  box-shadow:0 8px 30px rgba(0,0,0,.45);
+  backdrop-filter:blur(8px);
+  text-align:center;
+  font-size:18px;
+  line-height:1.6;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(25px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.card.animated{animation:cardIn .45s ease both}
+
+.continue-btn,
+#openSurprise,
+#openLetterBtn{
+  padding:14px 26px;
+  border-radius:14px;
+  border:0;
+  background:#ff2525;
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,.35)
+}
+
+.hearts{
+  pointer-events:none;
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.heart{
+  position:absolute;
+  transform:rotate(45deg);
+}
+
+@keyframes moveUp{
+  0%{transform:translateY(0) rotate(45deg)}
+  100%{transform:translateY(-130vh) rotate(45deg)}
+}
+
+@keyframes moveDown{
+  0%{transform:translateY(0) rotate(45deg)}
+  100%{transform:translateY(130vh) rotate(45deg)}
+}
+
+@media(max-width:480px){
+  .card{font-size:17px;padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="slide">
+  <h2 style="color:#ff4444;font-size:24px;margin-bottom:20px">Surprise is waiting ✨</h2>
+  <button id="openSurprise">Open Surprise</button>
+</div>
+
+<!-- WISHES -->
+<div id="wishContainer" class="slide hidden">
+  <div class="hearts" id="hearts"></div>
+  <div id="wishBox" class="card animated">Open Wishes</div>
+  <button id="continueBtn" class="continue-btn">Next ➜</button>
+</div>
+
+<!-- AFTER FINAL -->
+<div id="afterFinal" class="slide hidden">
+  <button id="openLetterBtn">Open Letter</button>
+</div>
+
+<!-- ✅ FULL ORIGINAL LETTER RESTORED HERE -->
+<div id="letterSlide" class="slide hidden">
+  <div class="card animated">
+    <p style="margin:0;line-height:1.6;font-size:18px">
+Meri muhabbat k naam!! ❤️<br><br>
+Meri khwahish hai ke main tumhari zindagi mein woh insaan banoon<br>
+jis se tumhein har khushi baantne ka dil chahe...<br>
+Aur jis se tum apna har dukh, pareshani bejhijhak keh sako.<br><br>
+
+Tumhein yaqeen ho ke meri duaaon mein tumhara naam hamesha shamil rehta hai...<br>
+Aur tumhein yaqeen ho ke is duniya mein koi aisa bhi hai<br>
+jiski saansen tumhare hone se hi chalti hain.<br><br>
+
+Agar duniya kabhi mera saath chhor bhi de,<br>
+to main phir bhi tumhara haath nahi chhorungi...<br><br>
+
+Tum duniya ke saamne mazboot raho,<br>
+lekin mere kandhay par apne aansoo baha kar<br>
+har dukh aur har gham bhool jao...<br><br>
+
+Aur tumhein yaqeen ho...<br>
+ye meri awaaz zindagi bhar tumhara sukoon ban sakti hai ❤️<br><br>
+
+<strong>'Main sirf itna chahti hoon....!!'</strong> ✨
+    </p>
+  </div>
+</div>
+
+<script>
+const wishes = [
+"HAPPY BIRTHDAY GHULAM FAREED👀....aj wo din h jo sb s khas h ...tm ho to sb mukammal h ....tm sirf aik shkhs nh ho ..tm wo adat ho jo choot'ti nh ...wo dua ho jo dill roz krta h Allah tumhein hamesha muskurata rakhy.... Happy birthday meri sab s khoobsurat wajah-e-sukoon❤️",
+"Aj tumhary naam wo saari dua'an jo lafzon m nahi asktin❤️",
+"Tumhari aik muskurahat meri thakn utaar deti h .....tum bht qeemti ho mery liye🩷",
+"Tum mery pass ho phr bhi tmhari zarurat hr wqt mehsoos hoti ....shayd isy hi muhabbat kehty hain.....tmhein tmhara hr khwab naseeb ho🩵",
+"Aj tumhara birthday hy ....or m yahan hun, tum wahan ho, darmiyan bas faasly hain. magar mera dill tumhary pas wesy hi hy jesy pehly tha....Salgirah mubarak meri jaan❤️. mein tumhein cake k sath wish nh krskti ...hath pakar kr muskura nahi skti ...magar tmhari khushi k liye choti si koshish ki hy bs....Hamesha khush rho 😇"
+];
+
+const intro = document.getElementById('intro');
+const wishContainer = document.getElementById('wishContainer');
+const wishBox = document.getElementById('wishBox');
+const continueBtn = document.getElementById('continueBtn');
+const afterFinal = document.getElementById('afterFinal');
+const letterSlide = document.getElementById('letterSlide');
+const openSurprise = document.getElementById('openSurprise');
+const openLetterBtn = document.getElementById('openLetterBtn');
+
+let index = 0;
+
+function showWish(){
+  wishBox.classList.remove("animated");
+  void wishBox.offsetWidth;
+  wishBox.classList.add("animated");
+  wishBox.innerText = wishes[index];
+}
+
+openSurprise.onclick = ()=>{
+  intro.classList.add("hidden");
+  wishContainer.classList.remove("hidden");
+  showWish();
+};
+
+continueBtn.onclick = ()=>{
+  index++;
+  if(index >= wishes.length){
+    wishContainer.classList.add("hidden");
+    afterFinal.classList.remove("hidden");
+    index = 0;
+  }else{
+    showWish();
+  }
+};
+
+openLetterBtn.onclick = ()=>{
+  afterFinal.classList.add("hidden");
+  letterSlide.classList.remove("hidden");
+};
+
+/* Swipe */
+let startX = 0;
+document.addEventListener("touchstart", e=> startX = e.touches[0].clientX);
+document.addEventListener("touchend", e=>{
+  let endX = e.changedTouches[0].clientX;
+  if(endX - startX < -50) continueBtn.click();
+});
+
+/* Hearts */
+const heartsContainer = document.getElementById("hearts");
+function spawnHeart(){
+  const h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=14+Math.random()*22+"px";
+  const d = Math.random()>0.5?"moveUp":"moveDown";
+  const t = 3000+Math.random()*2500;
+  h.style.animation=`${d} ${t}ms linear`;
+  heartsContainer.appendChild(h);
+  setTimeout(()=>h.remove(),t);
+}
+setInterval(spawnHeart,300);
+</script>
+
+</body>
+</html>
+
